@@ -9,8 +9,8 @@ ${phero({
   title: "A gynaecologist who explains <em>before</em> he prescribes",
   lead: "MBBS from IGGMC Nagpur. MS in Obstetrics &amp; Gynaecology from KEM Hospital, Mumbai. Fellowships in laparoscopic surgery, ultrasonography and colposcopy. And 17+ years of putting patients at ease.",
   chips: ["MBBS — IGGMC Nagpur", "MS (OBGY) — KEM Mumbai", "FMAS", "17+ years experience"],
-  imgName: "doctor-consult",
-  imgAlt: "Stethoscope and case notes on a doctor's desk",
+  docPhoto: true,
+  imgAlt: "Dr. Amit Gurnule, obstetrician, gynaecologist and laparoscopic surgeon, Maya Women's Clinic Chandrapur",
 })}
 
 <section class="sec">

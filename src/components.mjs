@@ -1,8 +1,10 @@
 import { site, services, reviews, myths, faqs, articles, categories } from "./data.mjs";
 import { asset, icon, esc, waLink, WA_DEFAULT } from "./layout.mjs";
 
-export const img = (name, alt, extra = "", eager = false) =>
-  `<img src="${asset(`/assets/img/${name}.jpg`)}" alt="${esc(alt)}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'} ${extra}>`;
+export const img = (name, alt, extra = "", eager = false) => {
+  const file = /\.(png|jpe?g|webp)$/i.test(name) ? name : `${name}.jpg`;
+  return `<img src="${asset(`/assets/img/${file}`)}" alt="${esc(alt)}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'} ${extra}>`;
+};
 
 export const stars = (n = 5) => Array.from({ length: n }, () => icon("star", "ico--solid")).join("");
 
@@ -40,10 +42,15 @@ export function postCard(a, i = 0) {
 </article>`;
 }
 
-export function phero({ crumbs = [], title, lead, chips = [], imgName, imgAlt, center = false }) {
+export function phero({ crumbs = [], title, lead, chips = [], imgName, imgAlt, center = false, docPhoto = false }) {
   const crumbHtml = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs
     .map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a><span>/</span>` : `<span aria-current="page" style="opacity:1;color:var(--ink-2);font-weight:600">${esc(c[0])}</span>`))
     .join("")}</nav>`;
+  const media = docPhoto
+    ? `<div class="phero__media phero__media--doc"><div class="doc-panel doc-panel--phero">${img("doctor.png", imgAlt || "Dr. Amit Gurnule", "", true)}</div></div>`
+    : imgName
+      ? `<div class="phero__media">${img(imgName, imgAlt || "", "", true)}</div>`
+      : "";
   return `<section class="phero${center ? " phero--center" : ""}">
   <div class="wrap phero__in">
     <div>
@@ -56,7 +63,7 @@ export function phero({ crumbs = [], title, lead, chips = [], imgName, imgAlt, c
       </div>
       ${chips.length ? `<div class="phero__chips">${chips.map((c) => `<span>${icon("check")} ${esc(c)}</span>`).join("")}</div>` : ""}
     </div>
-    ${imgName ? `<div class="phero__media">${img(imgName, imgAlt || "", "", true)}</div>` : ""}
+    ${media}
   </div>
 </section>`;
 }

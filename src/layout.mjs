@@ -195,6 +195,10 @@ function bookingModal() {
     <div class="book__aside">
       <span class="eyebrow eyebrow--light">Maya Women's Clinic</span>
       <h3 id="bookTitle">Book your visit with Dr. Amit Gurnule</h3>
+      <div class="book__doc">
+        <img src="${asset("/assets/img/doctor-avatar.jpg")}" alt="" width="38" height="38">
+        <span><b>Dr. Amit Gurnule</b><small>MBBS, MS (OBG), FMAS · 17+ years</small></span>
+      </div>
       <p>Tell us what you need and when suits you. The clinic confirms your exact slot by phone or WhatsApp.</p>
       <ul class="book__points">
         <li>${icon("clock")} Mon–Sat · 10:30 AM – 9:00 PM</li>

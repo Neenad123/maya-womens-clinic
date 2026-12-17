@@ -17,10 +17,11 @@ requests. No frameworks, no runtime dependencies.
    It is used for both the "Call clinic" links and the WhatsApp handoff. Replace it with the
    Chandrapur clinic's mobile/WhatsApp number — it appears in **one place**:
    `src/data.mjs` → `phoneDisplay`, `phoneTel`, `whatsapp` (digits only, with country code, for wa.me).
-2. **Doctor's photograph.** No usable portrait of Dr. Gurnule is published on Google/LinkedIn.
-   The site uses a tasteful "AG" monogram instead so it does not put a stock doctor's face next to
-   his name. To add his real photo: save it as `src/assets/img/doctor.jpg` (4:5 portrait) and swap
-   the monogram card in `src/pages/home.mjs` / `about.mjs` for an `<img>`.
+2. **Doctor's photograph.** The client-supplied portrait is now integrated (hero, "Meet your
+   doctor", About page, booking modal, article byline, avatars). Source file was 228×324 px, so
+   `src/assets/img/doctor.png` (456×612, transparent cut-out) and `doctor-avatar.jpg` (480×480)
+   were upscaled from it. If a higher-resolution original becomes available, drop it in and
+   regenerate those two files — no template changes needed.
 3. **Experience figure.** "17+ years" comes from the client brief; the doctor's LinkedIn profile
    says "at least 9 years" and directory listings quote 21 and 27 years. Use whichever figure the
    doctor confirms — it lives in `src/data.mjs` → `experience` and hero copy.
@@ -151,10 +152,18 @@ reviewed by Dr. Gurnule before launch.
 
 ## Photography
 
+**Dr. Amit Gurnule's portrait** is client-supplied. The original PNG (228×324, transparent
+background, blue scrubs, arms folded) was trimmed, the pale fade strip at the base removed, the
+bottom 30 px dissolved to transparency so it sits naturally on the blush panels, upscaled 2× with
+Lanczos + light unsharp mask, and saved as `doctor.png`; a square head-and-shoulders crop on a
+blush gradient became `doctor-avatar.jpg`. It is used in the home hero frame, the home "Meet your
+doctor" panel, the About page hero, the booking-modal doctor chip, article author rows and the
+hero name card.
+
 Stock photos are from Unsplash (free to use under the Unsplash License), downloaded and resized
 locally so the site does not hotlink. They show generic scenes (pregnancy, motherhood, a
 consultation desk, clinic interior) and are **not** presented as photographs of Dr. Gurnule, his
-staff or his premises. Unsplash photo IDs: `photo-1493894473891-10fc1e5dbd22` (hero/pregnancy),
+staff or his premises. Unsplash photo IDs: `photo-1493894473891-10fc1e5dbd22` (pregnancy),
 `photo-1531983412531-1f49a365ffed` (mother & baby), `photo-1544126592-807ade215a0b` (newborn),
 `photo-1555252333-9f8e92e65df9` (baby feet), `photo-1576091160550-2173dba999ef` (consultation desk),
 `photo-1519494026892-80bbd2d6fd0d` (clinic interior), `photo-1584515933487-779824d29309` (hands),

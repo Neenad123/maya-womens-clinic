@@ -40,7 +40,7 @@ export function homePage() {
       <div class="hero__blob" aria-hidden="true"></div>
       <svg class="hero__ring" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="60" cy="60" r="36" stroke-width="1.2"/><circle cx="60" cy="60" r="20" stroke-width="1" stroke-dasharray="2 5"/></svg>
       <svg class="hero__dot" viewBox="0 0 80 80" fill="currentColor" aria-hidden="true">${dotGrid}</svg>
-      <div class="hero__frame">${img("hero-main", "A mother-to-be's hands resting on her pregnant belly", "", true)}</div>
+      <div class="hero__frame hero__frame--doc">${img("doctor.png", "Dr. Amit Gurnule, obstetrician and gynaecologist at Maya Women's Clinic, Chandrapur", "", true)}</div>
       <div class="hero__card hero__card--rating">
         <div><span class="stars">${stars()}</span><b>5.0 on Google</b><small>${site.rating.count} patient reviews</small></div>
       </div>
@@ -49,7 +49,7 @@ export function homePage() {
         <div><small>Clinic hours</small><b>Mon–Sat · 10:30 AM – 9 PM</b></div>
       </div>
       <div class="hero__card hero__card--doc">
-        <span class="hero__avatar" aria-hidden="true">AG</span>
+        <span class="hero__avatar"><img src="${asset("/assets/img/doctor-avatar.jpg")}" alt="" width="42" height="42"></span>
         <div><b>Dr. Amit Gurnule</b><small>MBBS · MS (OBG) · FMAS</small></div>
       </div>
     </div>
@@ -107,7 +107,7 @@ export function homePage() {
 <section class="sec">
   <div class="wrap split">
     <div class="split__media reveal">
-      ${img("doctor-consult", "Stethoscope and notes on a consultation desk")}
+      <div class="doc-panel">${img("doctor.png", "Dr. Amit Gurnule, MBBS, MS (Obstetrics & Gynaecology), FMAS")}</div>
       <div class="split__badge"><b>${site.experience}</b><span>years of experience in obstetrics &amp; gynaecology</span></div>
     </div>
     <div class="split__body reveal" style="--d:120ms">

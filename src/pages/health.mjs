@@ -63,7 +63,7 @@ export function articlePage(a) {
         ${(s.pAfter || []).map((p) => `<p>${esc(p)}</p>`).join("\n        ")}`).join("\n        ")}
 
         <div class="author-row">
-          <span class="hero__avatar" aria-hidden="true">AG</span>
+          <span class="hero__avatar"><img src="${asset("/assets/img/doctor-avatar.jpg")}" alt="" width="44" height="44"></span>
           <div><b>Reviewed by Dr. Amit Gurnule</b><span>MBBS, MS (Obstetrics &amp; Gynaecology), FMAS · Maya Women's Clinic, Chandrapur</span></div>
         </div>
         <p style="font-size:.82rem;color:var(--muted);margin-top:18px;padding:16px 18px;background:var(--bg-2);border-radius:14px">${esc(site.disclaimer)} Fertility, pregnancy and gynaecological decisions should be made with your doctor after an examination and, where needed, tests.</p>
