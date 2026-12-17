@@ -220,6 +220,8 @@ fs.writeFileSync(p("robots.txt"), "User-agent: *\nAllow: /\n", "utf8");
 // 7. vercel.json
 const vercelJson = {
   $schema: "https://openapi.vercel.sh/vercel.json",
+  framework: null,
+  outputDirectory: ".",
   cleanUrls: false,
   trailingSlash: false,
   headers: [
