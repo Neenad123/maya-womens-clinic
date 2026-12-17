@@ -1,0 +1,10 @@
+{
+  "name": "maya-womens-clinic-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Dr. Amit Gurnule — Maya Women's Clinic, Chandrapur (demo build).",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python -m http.server 8099"
+  }
+}
