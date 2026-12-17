@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://maya-womens-clinic.vercel.app/sitemap.xml

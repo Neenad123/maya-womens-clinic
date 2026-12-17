@@ -49,14 +49,28 @@
   if (navToggle) navToggle.addEventListener("click", function () { setNav(!nav.classList.contains("is-open")); });
   if (nav) nav.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
 
+  // Clinic time is always India Standard Time, whatever the visitor's timezone
+  function istNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var get = function (t) { var p = parts.filter(function (x) { return x.type === t; })[0]; return p ? p.value : ""; };
+      var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var h = parseInt(get("hour"), 10) % 24;
+      return { day: map[get("weekday")] != null ? map[get("weekday")] : new Date().getDay(), mins: h * 60 + parseInt(get("minute"), 10) };
+    } catch (e) {
+      var d = new Date();
+      return { day: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() };
+    }
+  }
+
   // Open / closed status pill (Chandrapur hours: Mon–Sat 10:30–21:00)
   (function () {
     var el = $("[data-open-status]");
     if (!el) return;
     var txt = $("[data-open-text]", el);
-    var now = new Date();
-    var day = now.getDay(); // 0 Sun
-    var mins = now.getHours() * 60 + now.getMinutes();
+    var now = istNow();
+    var day = now.day;
+    var mins = now.mins;
     var open = day !== 0 && mins >= 630 && mins < 1260;
     el.classList.toggle("is-closed", !open);
     if (txt) {
@@ -662,9 +676,9 @@
     }
   }
 
-  // Highlight today's row in the contact hours table
+  // Highlight today's row in the contact hours table (IST)
   $$(".hours-list li[data-day]").forEach(function (li) {
-    if (+li.getAttribute("data-day") === new Date().getDay()) li.classList.add("today");
+    if (+li.getAttribute("data-day") === istNow().day) li.classList.add("today");
   });
 
   // Phone inputs: keep digits and an optional leading +

@@ -214,8 +214,20 @@ fs.writeFileSync(
   "utf8"
 );
 
-// 6. robots.txt
-fs.writeFileSync(p("robots.txt"), "User-agent: *\nAllow: /\n", "utf8");
+// 6. robots.txt + sitemap.xml (update SITE_URL when a custom domain is connected)
+const SITE_URL = "https://maya-womens-clinic.vercel.app";
+const sitemapUrls = [
+  ...pages.map((pg) => ({ loc: `${SITE_URL}/${pg.file}`, pri: pg.file === "index.html" ? "1.0" : "0.8" })),
+  ...articles.map((a) => ({ loc: `${SITE_URL}/health/${a.slug}.html`, pri: "0.6" })),
+];
+fs.writeFileSync(
+  p("sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+    .map((u) => `  <url><loc>${u.loc}</loc><priority>${u.pri}</priority></url>`)
+    .join("\n")}\n</urlset>\n`,
+  "utf8"
+);
+fs.writeFileSync(p("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, "utf8");
 
 // 7. vercel.json
 const vercelJson = {

@@ -124,8 +124,8 @@ Sheet + WhatsApp/email alert) or Resend email to the clinic's inbox.
 After deploying, confirm:
 1. `/index.html` and `/assets/css/style.css` return 200 (CSS source, not a 404).
 2. A booking request completes and lands on the "Send on WhatsApp" screen.
-3. After adding a custom domain (`mayawomensclinic.com` currently does not resolve), generate
-   `sitemap.xml` with that domain and add it to `robots.txt`.
+3. When a custom domain (`mayawomensclinic.com` currently does not resolve) is connected, change
+   `SITE_URL` in `build.mjs`, rebuild and redeploy so `sitemap.xml` and `robots.txt` point at it.
 
 ---
 
